@@ -3,8 +3,12 @@
   "releases": [
     {
       "version": "1.3.0",
-      "date": "2026-12",
-      "available": false
+      "date": "2026-12-16",
+      "file": "/download/ytDownloader_1.3.0_x64-setup.exe",
+      "size": "82MB",
+      "available": true,
+      "sha256": "4e93fb75a987b3bc917b816082cec62b39fbba4fb5ae7ccdf96326343d7c928b",
+      "bytes": 86013830
     },
     {
       "version": "1.2.1",

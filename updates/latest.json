@@ -1,11 +1,11 @@
 {
-  "version": "1.2.1",
-  "notes": "PT: Corrige a atualiza\u00e7\u00e3o do yt-dlp: a app passa a usar o yt-dlp que a atualiza\u00e7\u00e3o instala (antes continuava com a c\u00f3pia antiga e o YouTube falhava). yt-dlp inclu\u00eddo: 2026.11.23.\nEN: Fixes the yt-dlp update: downloads now use the yt-dlp the updater installs (previously the old copy kept running and YouTube failed). Bundled yt-dlp: 2026.11.23.",
-  "pub_date": "2026-11-25T10:05:00Z",
+  "version": "1.3.0",
+  "notes": "PT: Ícone na barra de tarefas, agendamentos com links e hora, vigilância de canais para a mesma pasta, playlists e vídeos soltos verificados ao mesmo tempo em pastas próprias, botão direito para copiar o link original e actualizações dentro da app.\nEN: Taskbar icon, scheduled downloads (links + time), channel watch into the same folder, playlists and single videos checked together in their own folders, right-click to copy the original link, and in-app updates.",
+  "pub_date": "2026-12-16T06:56:44Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZHVHR0xBZjVnRkluQkk1d0k2UUFwVnBBZnp6ZWlISDh4ODZscUFyUTJMaXcwOXJBK2dKSnRkMmZXUU4zVTZTL1dBM0R2QXhic0JwMEh3SjRRMXVTVjkxNUQrdXVON0FvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NjAwNzQ2CWZpbGU6eXREb3dubG9hZGVyXzEuMi4xX3g2NC1zZXR1cC5leGUKMFc1R2JYZ1NReFhqMjJ3Ujl5ZGhTR01FdDFrVGgvY2Y4MnRxbWlFQm0rbGI1OUxyMVYwOUdDY2luUmdZeVhtTTJHeE1SRTFZMTZQN2l2Nyt2WWtzQUE9PQo=",
-      "url": "https://youtubedownloader.danielpro.dev/download/ytDownloader_1.2.1_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSZHVHR0xBZjVnRk9HeWc5MkQyL3VQbVdOeTdJVlNiNE0zUG14T0gzalRaSXh3U3drQzFYQ0xnazFiR0pXeGl0YU10VGZ5THdtemtjYXVFNWdJa09zSGdJb21Vclg2c2dNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDA0MDUwCWZpbGU6eXREb3dubG9hZGVyXzEuMy4wX3g2NC1zZXR1cC5leGUKVkhSUDhiRkQrUWdEVTMrbGJkN0hKUzUzUFFZeGhSM0tNWUNPWng3dGhwNFBBREV6NHNYMGMva3BuY0lzUXJ2SkFhY0lYUUxtUHdDb3ArOUFRcmo2QlE9PQo=",
+      "url": "https://youtubedownloader.danielpro.dev/download/ytDownloader_1.3.0_x64-setup.exe"
     }
   }
 }
