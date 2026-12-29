@@ -75,8 +75,17 @@ const translations = {
         'features.updates.description': 'Atualizações automáticas de yt-dlp e FFmpeg integradas. Mantenha-se sempre com as últimas melhorias.',
         
         // Screenshots
-        'screenshots.title': 'Uma interface pensada para si',
-        'screenshots.description': 'Design moderno e intuitivo, disponível em modo claro e escuro',
+        'screenshots.title': 'Veja o ytDownloader em acção',
+        'screenshots.description': 'Da ligação ao histórico em 26 segundos, com transferências simuladas.',
+        'tour.label': 'Demonstração do ytDownloader',
+        'tour.seek': 'Posição no vídeo',
+        'tour.chapters': 'Capítulos',
+        'tour.c0': 'Colar ligações',
+        'tour.c1': 'Formato e qualidade',
+        'tour.c2': 'Transferências',
+        'tour.c3': 'Pesquisar no histórico',
+        'tour.c4': 'Ferramentas',
+        'tour.c5': 'Tema claro e escuro',
         
         'screenshots.downloads.title': 'Lista de Downloads',
         'screenshots.downloads.description': 'Veja o progresso e histórico de todos os seus vídeos',
@@ -333,8 +342,17 @@ const translations = {
         'features.updates.description': 'Automatic yt-dlp and FFmpeg updates integrated. Always stay with the latest improvements.',
         
         // Screenshots
-        'screenshots.title': 'An interface designed for you',
-        'screenshots.description': 'Modern and intuitive design, available in light and dark modes',
+        'screenshots.title': 'See ytDownloader in action',
+        'screenshots.description': 'From link to history in 26 seconds, with simulated downloads.',
+        'tour.label': 'ytDownloader walkthrough',
+        'tour.seek': 'Video position',
+        'tour.chapters': 'Chapters',
+        'tour.c0': 'Paste links',
+        'tour.c1': 'Format and quality',
+        'tour.c2': 'Downloads',
+        'tour.c3': 'Search history',
+        'tour.c4': 'Tools',
+        'tour.c5': 'Light and dark modes',
         
         'screenshots.downloads.title': 'Downloads List',
         'screenshots.downloads.description': 'See the progress and history of all your videos',

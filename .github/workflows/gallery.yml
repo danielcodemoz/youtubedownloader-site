@@ -1,0 +1,29 @@
+name: Verify gallery and hero
+on:
+  pull_request:
+    paths: ['index.html','css/**','js/**','media/**','.github/tour/check.cjs','.github/workflows/gallery.yml']
+  push:
+    branches: [main]
+    paths: ['media/tour-pt.mp4', 'media/tour-en.mp4']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --check js/tour.js && node --check js/i18n.js
+      - run: npm install --prefix .github/tour/check --no-save playwright-core@1.56.1 serve-handler@6.1.6
+      - run: node .github/tour/check.cjs
+        env:
+          LIVE: ${{ github.event_name != 'pull_request' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: yt-gallery-preview
+          retention-days: 7
+          path: preview-*.jpg
