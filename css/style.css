@@ -343,7 +343,7 @@ body {
     gap: 4rem;
     align-items: center;
     position: relative;
-    z-index: 1;
+    z-index: 2;
 }
 
 .hero-content {
@@ -617,14 +617,14 @@ html:lang(pt) .yt-paste [lang="en"], html:lang(en) .yt-paste [lang="pt"] { displ
 .yt-folder { width:100%; inset:0; filter:brightness(.86) }
 .yt-shadow { position:absolute; bottom:9%; left:9%; width:83%; height:13%; border-radius:50%; background:#9b152b82; filter:blur(2.8cqw); transform:rotate(-4deg) }
 .yt-play { left:10%; top:22%; width:44%; filter:drop-shadow(1.2cqw 2cqw 1cqw #63061544) }
-.yt-note { top:0; right:4%; width:23%; filter:drop-shadow(.6cqw 1.1cqw 1cqw #4236ab33) }
+.yt-note { top:3%; right:6%; width:23%; filter:drop-shadow(.6cqw 1.1cqw 1cqw #4236ab33) }
 .yt-glints { inset:0; width:100%; filter:drop-shadow(.3cqw .7cqw .8cqw #ff8d6559) }
 .yt-controls { position:absolute; bottom:0; left:50%; transform:translateX(-50%); gap:6px; justify-content:center }
 .yt-controls[hidden], .yt-toggle[hidden], .yt-toggle:not(.paused) .yt-resume, .yt-toggle.paused .yt-pause { display:none }
-.yt-controls button { cursor:pointer; display:grid; place-items:center; padding:0; width:30px; height:36px; border:0; background:none; color:var(--color-text-secondary); border-radius:6px }
+.yt-controls button { cursor:pointer; display:grid; place-items:center; padding:0; width:32px; height:38px; border:0; background:none; color:var(--color-text); border-radius:6px }
 .yt-controls button:focus-visible { outline:2px solid var(--color-primary) }
 .yt-toggle svg { width:16px; height:16px; fill:currentColor }
-.yt-steps button::before { content:""; width:9px; height:9px; border-radius:12px; background:currentColor; opacity:.42 }
+.yt-steps button::before { content:""; width:9px; height:9px; border-radius:12px; background:currentColor; opacity:.52 }
 .yt-steps button:hover::before { opacity:1 }
 .yt-steps button[aria-current=true]::before { background:var(--color-primary); width:24px; opacity:1 }
 @media(max-width:900px) {
