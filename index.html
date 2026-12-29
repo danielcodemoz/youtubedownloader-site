@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/css/style.css?v=1.3.0-oss1">
+    <link rel="stylesheet" href="/css/style.css?v=1.3.0-film1">
     <link rel="stylesheet" href="/css/navbar-icons.css?v=3570f947">
 <link rel="stylesheet" href="win-guide.css?v=1">
 </head>
@@ -162,37 +162,46 @@
                 </p>
                 <p class="download-soon" data-release-soon data-i18n="download.soon">A versão 1.3.0 está a ser preparada. Descarregue a v1.3.0, já disponível. As próximas versões podem ser instaladas dentro da app.</p>
             </div>
-            <div class="hero-visual" aria-hidden="true">
-                <svg class="hero-orbit" viewBox="0 0 700 680" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                    <defs>
-                        <linearGradient id="heroOrbGrad" x1="0" y1="0" x2="1" y2="1">
-                            <stop stop-color="#DA4453"/>
-                            <stop offset=".45" stop-color="#c13584"/>
-                            <stop offset="1" stop-color="#3498db"/>
-                        </linearGradient>
-                    </defs>
-                    <ellipse cx="350" cy="340" rx="250" ry="210" fill="none" stroke="url(#heroOrbGrad)" stroke-width="1.5" stroke-dasharray="6 8" opacity=".55"/>
-                    <ellipse cx="350" cy="340" rx="170" ry="140" fill="none" stroke="url(#heroOrbGrad)" stroke-width="1.2" opacity=".35"/>
-                </svg>
-                <div class="hero-card hero-card-home">
-                    <img class="hero-shot hero-shot-dark" src="/shots/hero-home.webp" width="1100" height="715" alt="" loading="lazy" decoding="async">
-                    <img class="hero-shot hero-shot-light" src="/shots/hero-home-light.webp" width="1100" height="715" alt="" loading="lazy" decoding="async">
+            <div class="hero-visual" role="group" aria-label="Demonstração do ytDownloader">
+                <div class="yt-scene" aria-hidden="true">
+                    <div class="yt-sheet">
+                        <div class="yt-link">
+                            <svg viewBox="0 0 24 24"><path d="m10 13 4-4m-6 2-2 2a4 4 0 0 0 6 6l3-3m1-5 2-2a4 4 0 1 0-6-6L9 6"/></svg>
+                            <span class="yt-url">youtube.com/watch?v=…</span>
+                            <span class="yt-paste"><span lang="pt">Colar</span><span lang="en">Paste</span></span>
+                        </div>
+                        <div class="yt-meta">
+                            <div class="yt-title"><strong>Ilhas de Bazaruto</strong><span>MP4 · 1080p <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></div>
+                            <div class="yt-track"><i></i></div>
+                            <div class="yt-status"><span class="yt-state"></span><b>74%</b></div>
+                        </div>
+                    </div>
+                    <div class="yt-pocket">
+                        <div class="yt-shadow"></div>
+                        <img class="yt-folder" src="/media/hero/folder.webp" width="1050" height="840" alt="">
+                    </div>
+                    <div class="yt-film">
+                        <img class="yt-photo" src="/media/hero/bay.webp" width="720" height="720" fetchpriority="high" alt="">
+                        <div class="yt-overlay">
+                            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22"/><path fill="white" stroke="none" d="M19 14v20l16-10z"/></svg>
+                            <span>03:42</span>
+                        </div>
+                        <div class="yt-sprockets"></div>
+                    </div>
+                    <img class="yt-play" src="/media/hero/play.webp" width="560" height="450" alt="">
+                    <img class="yt-cover" src="/media/hero/cover.webp" width="1050" height="840" alt="">
+                    <img class="yt-note" src="/media/hero/note.webp" width="375" height="375" alt="">
+                    <svg class="yt-glints" viewBox="0 0 500 500">
+                        <defs><linearGradient id="yt-star" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ff9445"/><stop offset=".45" stop-color="#fff5d6"/><stop offset=".8" stop-color="#ff824f"/><stop offset="1" stop-color="#fff"/></linearGradient></defs>
+                        <path d="M95 54Q98 83 122 85Q98 89 95 116Q91 89 68 85Q91 83 95 54 M448 162Q449 181 467 183Q449 186 448 204Q446 186 429 183Q446 181 448 162 M135 49Q136 59 145 60Q136 61 135 71Q133 61 125 60Q133 59 135 49" fill="url(#yt-star)" stroke="#efad83"/>
+                    </svg>
                 </div>
-                <div class="hero-card hero-card-downloads">
-                    <img class="hero-shot hero-shot-dark" src="/shots/hero-downloads.webp" width="1100" height="715" alt="" loading="lazy" decoding="async">
-                    <img class="hero-shot hero-shot-light" src="/shots/hero-downloads-light.webp" width="1100" height="715" alt="" loading="lazy" decoding="async">
+                <div class="yt-controls" hidden>
+                    <button type="button" class="yt-toggle" aria-label="Pausar animação">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><path class="yt-pause" d="M5 4h3v12H5zm7 0h3v12h-3z"/><path class="yt-resume" d="M5 3v14l12-7z"/></svg>
+                    </button>
+                    <div class="yt-steps"></div>
                 </div>
-                <div class="hero-card hero-card-tools">
-                    <img class="hero-shot hero-shot-dark" src="/shots/hero-tools.webp" width="1100" height="715" alt="" loading="lazy" decoding="async">
-                    <img class="hero-shot hero-shot-light" src="/shots/hero-tools-light.webp" width="1100" height="715" alt="" loading="lazy" decoding="async">
-                </div>
-                <div class="hero-card hero-card-settings">
-                    <img class="hero-shot hero-shot-dark" src="/shots/hero-settings.webp" width="1100" height="715" alt="" loading="lazy" decoding="async">
-                    <img class="hero-shot hero-shot-light" src="/shots/hero-settings-light.webp" width="1100" height="715" alt="" loading="lazy" decoding="async">
-                </div>
-                <span class="hero-dot hero-dot-1"></span>
-                <span class="hero-dot hero-dot-2"></span>
-                <span class="hero-dot hero-dot-3"></span>
             </div>
         </div>
     </section>
@@ -671,7 +680,7 @@
 
     <script src="/js/i18n.js?v=1.3.0-oss1"></script>
     <script data-accent="#DA4453" data-variant="free" src="/js/apoiar.js?v=3.0.0" data-theme="default-dark" defer></script>
-    <script src="/js/script.js?v=1.2.0-hero10"></script>
+    <script src="/js/script.js?v=1.3.0-film1"></script>
     <script src="/js/version.js?v=1.2.1-safety5" defer></script>
 <script defer src="/dp-site.js?v=3"></script>
 <script defer src="win-guide.js?v=2"></script>
