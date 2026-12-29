@@ -63,6 +63,8 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
     await page.click('.tour-play');await stop();
     await page.locator('.tour-seek').fill('423');
     await page.waitForFunction(()=>!document.querySelector('#tour-video').seeking && Math.abs(document.querySelector('#tour-video').currentTime-11.08)<.1);
+    await page.locator('#screenshots .section-header').evaluate(el=>window.scrollBy({top:el.getBoundingClientRect().top-103,behavior:'instant'}));
+    await delay(350);
     await snap('desktop');
     await page.click('.tour-full');
     await page.waitForFunction(()=>!!document.fullscreenElement);
@@ -93,7 +95,7 @@ const delay=ms=>new Promise(r=>setTimeout(r,ms));
       assert.ok(fits,'overflow '+width);
       if(width===390){
         await page.locator('.tour-chapters button').nth(3).click();
-        await delay(500);await snap('phone');
+        await delay(500);await page.locator('#screenshots .section-header').evaluate(el=>window.scrollBy({top:el.getBoundingClientRect().top-85,behavior:'instant'}));await snap('phone');
       }
     }
     console.log('Stills, themes and widths 320-1440 OK');

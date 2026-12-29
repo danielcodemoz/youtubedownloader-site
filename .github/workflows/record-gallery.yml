@@ -1,6 +1,8 @@
 name: Record gallery demo
 on:
   workflow_dispatch:
+  pull_request:
+    paths: ['.github/tour/record.mjs']
 permissions:
   contents: read
 jobs:
@@ -37,11 +39,8 @@ jobs:
           npx vite build
       - run: node record.mjs ${{ matrix.lang }}
         working-directory: desktop
-      - uses: actions/upload-artifact@v4
-        with:
-          name: gallery-${{ matrix.lang }}
-          retention-days: 5
-          path: |
-            desktop/tour.mp4
-            desktop/tour-review.jpg
-            desktop/tour-cover.webp
+      - shell: bash
+        run: |
+          base64 -w 6000 desktop/tour-review.jpg | sed 's/^/REVIEW /'
+          base64 -w 6000 desktop/tour-cover.webp | sed 's/^/COVER /'
+          base64 -w 6000 desktop/tour.mp4 | sed 's/^/MOVIE /'
