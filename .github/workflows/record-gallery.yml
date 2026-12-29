@@ -42,4 +42,5 @@ jobs:
       - shell: bash
         run: |
           base64 -w 6000 desktop/tour-review.jpg | sed 's/^/REVIEW /'
+          base64 -w 6000 desktop/tour-cover.webp | sed 's/^/COVER /'
           base64 -w 6000 desktop/tour.mp4 | sed 's/^/MOVIE /'

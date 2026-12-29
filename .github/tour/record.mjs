@@ -12,7 +12,7 @@ const server=await preview({preview:{host:'127.0.0.1',port:4173,strictPort:true}
 const browser=await pw.chromium.launch({channel:'msedge'});
 const frames=[],points=[],taps=[];
 try {
-  const page=await browser.newPage({viewport:{width:W,height:H},deviceScaleFactor:1.5});
+  const page=await browser.newPage({viewport:{width:W,height:H},deviceScaleFactor:1.5,locale:pt?'pt-PT':'en-GB',timezoneId:'Africa/Maputo'});
   page.setDefaultTimeout(7500);
   page.on('pageerror',error=>console.log('Page error',error.message));
   await page.route('**/*',route=>new URL(route.request().url()).hostname==='127.0.0.1'?route.continue():route.abort());
@@ -81,11 +81,11 @@ try {
   await browser.close();await new Promise(resolve=>server.httpServer.close(resolve));
 }
 const camera=[
-  [0,1,0,0],[.7,1,0,0],[1.56,1.27,213,67],[3.27,1.27,213,67],[3.77,1,0,0],
-  [4.9,1,0,0],[5.85,1.34,115,177],[8.13,1.34,115,177],[8.99,1,0,0],
+  [0,1,0,0],[.7,1,0,0],[1.56,1.46,310,107],[3.27,1.46,310,107],[3.77,1,0,0],
+  [4.9,1,0,0],[5.85,1.22,101,126],[8.13,1.22,101,126],[8.99,1,0,0],
   [9.72,1,0,0],[10.6,1.22,196,36],[12.43,1.22,196,36],[13.34,1,0,0],
   [14.15,1,0,0],[15.03,1.4,142,85],[17.33,1.4,142,85],[17.88,1,0,0],
-  [19,1,0,0],[19.88,1.16,142,41],[20.72,1.16,142,41],[21.43,1,0,0]
+  [19,1,0,0],[19.88,1.16,142,0],[20.72,1.16,142,0],[21.43,1,0,0]
 ];
 function interpolate(track,t){
   let i=0;
@@ -117,7 +117,8 @@ for(let f=0;f<786;f++){
   ctx.beginPath();ctx.arc(0,0,17,0,Math.PI*2);ctx.fillStyle='#ff545766';ctx.fill();
   ctx.beginPath();ctx.arc(0,0,7,0,Math.PI*2);ctx.fillStyle='#e13246';ctx.fill();
   ctx.strokeStyle='white';ctx.lineWidth=2.3;ctx.stroke();ctx.restore();
-  if([0,80,133,194,249,335,400,464,531,604,695,778].includes(f)){
+  if(f===333)writeFileSync('tour-cover.webp',canvas.toBuffer('image/webp',91));
+  if([0,80,133,194,249,335,400,464,531,604,712,784].includes(f)){
     review.drawImage(canvas,k%3*480,Math.floor(k/3)*300,480,300);k++;
   }
   if(!ff.stdin.write(canvas.data()))await once(ff.stdin,'drain');
