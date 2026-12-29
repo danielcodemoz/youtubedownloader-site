@@ -1,0 +1,45 @@
+name: Record gallery demo
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/tour/record.mjs', '.github/tour/example.ts', '.github/workflows/record-gallery.yml']
+permissions:
+  contents: read
+jobs:
+  capture:
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [pt,en]
+    runs-on: windows-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: danielcodemoz/ytdownloader
+          ref: 6db3ae17789270e0cbee8d872d5141c695914da1
+          path: desktop
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the UI for the example session
+        shell: bash
+        run: |
+          mkdir -p desktop/public/samples
+          cp media/hero/{bridge,bay,station}.webp desktop/public/samples/
+          cp .github/tour/example.ts desktop/src/lib/tauri.ts
+          cp .github/tour/record.mjs desktop/
+          cd desktop
+          npm ci
+          npm install --prefix capture --no-save playwright-core@1.56.1 @napi-rs/canvas@0.1.80 @ffmpeg-installer/win32-x64@4.1.0
+          npx vite build
+      - run: node record.mjs ${{ matrix.lang }}
+        working-directory: desktop
+      - shell: bash
+        run: |
+          base64 -w 6000 desktop/tour-review.jpg | sed 's/^/REVIEW /'
+          base64 -w 6000 desktop/tour.mp4 | sed 's/^/MOVIE /'
