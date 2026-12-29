@@ -51,7 +51,8 @@ const assert = require('node:assert/strict');
         assert.equal((await state()).title,'Maputo architecture');
         await page.locator('#themeToggle').click();
         await page.emulateMedia({reducedMotion:'reduce'});
-        assert.ok(await page.locator('.yt-toggle').isHidden());
+        await page.locator('.yt-toggle').waitFor({state:'hidden', timeout:3000});
+        assert.equal((await state()).progress,'71%');
         for (const width of [1440,1024,901,768,390,320]) {
             await page.setViewportSize({width,height:844});
             const dims = await page.locator('.hero-visual').evaluate(el => {
