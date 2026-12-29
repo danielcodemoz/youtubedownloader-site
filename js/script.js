@@ -208,28 +208,6 @@ class SmoothScroll {
     }
 }
 
-// Parallax effect for hero cards
-class ParallaxEffect {
-    constructor() {
-        this.heroCards = document.querySelectorAll('.hero-card');
-        this.init();
-    }
-
-    init() {
-        if (!this.heroCards.length) return;
-        
-        window.addEventListener('scroll', () => {
-            const scrolled = window.pageYOffset;
-            
-            this.heroCards.forEach((card, index) => {
-                const speed = (index + 1) * 0.05;
-                const yPos = -(scrolled * speed);
-                card.style.transform = `translateY(${yPos}px)`;
-            });
-        });
-    }
-}
-
 // Button ripple effect
 class ButtonRipple {
     constructor() {
@@ -528,7 +506,6 @@ document.addEventListener('DOMContentLoaded', () => {
     new ScrollReveal();
     new NavbarScroll();
     new SmoothScroll();
-    new ParallaxEffect();
     new ButtonRipple();
     new CursorGlow();
     new CardTilt();
@@ -553,19 +530,180 @@ window.addEventListener('load', () => {
     });
 });
 
-// Hero rotating platform word
-(function () {
-    const words = document.querySelectorAll('.rotator .rw');
-    if (words.length < 2) return;
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let i = 0;
-    setInterval(() => {
-        if (document.hidden) return;
-        const cur = words[i];
-        cur.classList.remove('is-active');
-        cur.classList.add('is-leaving');
-        setTimeout(() => cur.classList.remove('is-leaving'), 400);
-        i = (i + 1) % words.length;
-        words[i].classList.add('is-active');
-    }, 1500);
+// One timeline drives the platform in the headline and the simulated transfer.
+// It never reads the clipboard, visits a media URL or initiates a download.
+(() => {
+    const stage = document.querySelector('.hero-visual');
+    if (!stage) return;
+    const words = Array.from(document.querySelectorAll('.rotator .rw'));
+    const clips = {
+        YouTube:   ['youtube.com/watch?v=…', 'bay', '03:42', 'Ilhas de Bazaruto', 'Bazaruto Islands'],
+        Facebook:  ['facebook.com/reel/…', 'bridge', '00:47', 'Pôr do sol em Maputo', 'Maputo at sunset'],
+        Instagram: ['instagram.com/reel/…', 'station', '00:32', 'Estação de Maputo', 'Maputo station'],
+        X:         ['x.com/…/status/…', 'bay', '01:08', 'À vela em Bazaruto', 'Sailing in Bazaruto'],
+        TikTok:    ['tiktok.com/@…/video/…', 'bridge', '00:28', 'Ponte Maputo–Katembe', 'Maputo–Katembe Bridge'],
+        Vimeo:     ['vimeo.com/…', 'station', '04:15', 'Arquitectura de Maputo', 'Maputo architecture']
+    };
+    const items = words.map(word => clips[word.textContent.trim()]);
+    if (!words.length || items.some(item => !item)) return;
+
+    const find = selector => stage.querySelector(selector);
+    const controls = find('.yt-controls'), toggle = find('.yt-toggle');
+    const sheet = find('.yt-sheet'), paste = find('.yt-paste'), url = find('.yt-url');
+    const bar = find('.yt-track i'), value = find('.yt-status b'), status = find('.yt-state');
+    const film = find('.yt-film'), photo = find('.yt-photo'), overlay = find('.yt-overlay');
+    const holes = find('.yt-sprockets'), pocket = find('.yt-pocket'), cover = find('.yt-cover');
+    const play = find('.yt-play'), note = find('.yt-note'), stars = find('.yt-glints');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const cycle = 6800, still = 2390;
+    let index = 0, elapsed = 0, last = null, frame = null;
+    let visible = true, paused = false, english = false;
+
+    const steps = words.map((word, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', word.textContent.trim());
+        dot.title = word.textContent.trim();
+        dot.addEventListener('click', () => {
+            choose(i);
+            elapsed = paused || reduce.matches ? still : 0;
+            last = null;
+            draw(elapsed);
+        });
+        find('.yt-steps').appendChild(dot);
+        return dot;
+    });
+
+    function localize() {
+        english = document.documentElement.lang.startsWith('en');
+        find('.yt-title strong').textContent = items[index][english ? 4 : 3];
+        stage.setAttribute('aria-label', english ? 'ytDownloader demo' : 'Demonstração do ytDownloader');
+        toggle.setAttribute('aria-label', paused
+            ? (english ? 'Play animation' : 'Reproduzir animação')
+            : (english ? 'Pause animation' : 'Pausar animação'));
+        toggle.classList.toggle('paused', paused);
+    }
+
+    function choose(i) {
+        index = i;
+        words.forEach((word, n) => {
+            const wasActive = word.classList.contains('is-active');
+            word.classList.toggle('is-leaving', n !== i && wasActive);
+            word.classList.toggle('is-active', n === i);
+            steps[n].setAttribute('aria-current', String(i === n));
+        });
+        const [, image, duration] = items[i];
+        photo.src = '/media/hero/' + image + '.webp';
+        find('.yt-overlay span').textContent = duration;
+        localize();
+    }
+
+    function ramp(t, start, end) {
+        const x = Math.max(0, Math.min(1, (t - start) / (end - start)));
+        return x * x * (3 - 2 * x);
+    }
+
+    function label(el, text) {
+        if (el.textContent !== text) el.textContent = text;
+    }
+
+    function place(el, opacity, transform) {
+        el.style.opacity = opacity;
+        el.style.transform = transform;
+    }
+
+    function draw(t) {
+        const rise = ramp(t, 0, 340);
+        const tap = Math.sin(Math.PI * ramp(t, 290, 600));
+        const reveal = ramp(t, 450, 860);
+        const progress = Math.min(1, Math.max(0, (t - 770) / 2270));
+        const percent = Math.floor(100 * progress);
+        label(url, t < 430 ? (english ? 'Video link' : 'Link do vídeo') : items[index][0]);
+        paste.style.transform = 'scale(' + (1 - .09 * tap) + ')';
+        label(status, percent === 100 ? (english ? 'Downloaded' : 'Concluído')
+            : t < 770 ? (english ? 'Preparing…' : 'A preparar…')
+            : (english ? 'Downloading…' : 'A descarregar…'));
+        label(value, percent + '%');
+        bar.style.transform = 'scaleX(' + progress + ')';
+
+        // The same thumbnail becomes a film frame and drops behind the front lip.
+        const fold = ramp(t, 3510, 4250);
+        const lift = ramp(t, 3490, 3930) - ramp(t, 3930, 4730);
+        const land = ramp(t, 3880, 4760);
+        const bounce = Math.sin(Math.PI * ramp(t, 4670, 5000));
+        const tuck = ramp(t, 5650, 6290);
+        const exit = ramp(t, 6190, cycle);
+        const fade = 1 - ramp(t, 3520, 4000);
+        place(sheet, rise * fade,
+            'translateY(' + (4 * (1 - rise) + fold * 7) + '%) scale(' + (1 - fold * .2) + ')');
+        const filmX = 9.7 * fold - tuck * 6;
+        const filmY = -32 * lift + 7 * land + bounce * 2 + 42 * tuck;
+        const size = .975 + .025 * reveal - .42 * fold - .21 * tuck;
+        place(film, reveal * (1 - ramp(t, 6120, 6300)),
+            'perspective(850px) translate(' + filmX + '%, ' + filmY + '%) rotateY(' +
+            (-19 * lift) + 'deg) rotate(' + (14 * fold - tuck * 13) + 'deg) scale(' + size + ')');
+        holes.style.opacity = fold;
+        overlay.style.opacity = 1 - fold;
+
+        const open = ramp(t, 3650, 4350);
+        const pocketY = 39 * (1 - open) + 16 * exit + 1.6 * bounce;
+        const pocketScale = .72 + .28 * open - .16 * exit;
+        const base = 'translateY(' + pocketY + '%) scale(' + pocketScale + ')';
+        place(pocket, open * (1 - exit), base);
+        place(cover, open * (1 - exit), base + ' scaleY(' + (1 - .065 * lift - .028 * bounce) + ')');
+        const pop = ramp(t, 3820, 4480);
+        place(play, pop * (1 - ramp(t, 6070, 6270)),
+            'translate(' + (20 * tuck) + '%, ' + (49 * (1 - pop) + 10 * land + 64 * tuck) +
+            '%) rotate(-8deg) scale(' + (.45 + .55 * pop - .3 * tuck) + ')');
+        const float = Math.sin(Math.PI * ramp(t, 4440, 5870));
+        place(note, pop * (1 - tuck), 'translateY(' + (75 * (1 - pop) - 9 * float + 30 * tuck) +
+            '%) rotate(' + (12 - 11 * float) + 'deg) scale(' + (.55 + .45 * pop) + ')');
+        place(stars, pop * (1 - tuck), 'scale(' + (.84 + .16 * pop + .045 * float) + ')');
+    }
+
+    function tick(now) {
+        if (last !== null) elapsed += Math.min(now - last, 100);
+        last = now;
+        if (elapsed >= cycle) {
+            elapsed -= cycle;
+            choose((index + 1) % words.length);
+        }
+        draw(elapsed);
+        frame = requestAnimationFrame(tick);
+    }
+
+    function sync() {
+        if (frame !== null) cancelAnimationFrame(frame);
+        frame = last = null;
+        if (!paused && !document.hidden && visible && !reduce.matches)
+            frame = requestAnimationFrame(tick);
+    }
+
+    function motion() {
+        toggle.hidden = reduce.matches;
+        elapsed = reduce.matches ? still : 0;
+        draw(elapsed);
+        sync();
+    }
+
+    toggle.addEventListener('click', () => {
+        paused = !paused;
+        localize();
+        sync();
+    });
+    new MutationObserver(() => {
+        localize();
+        draw(elapsed);
+    }).observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+            visible = entry.isIntersecting;
+            sync();
+        }).observe(document.querySelector('.hero'));
+    }
+    document.addEventListener('visibilitychange', sync);
+    reduce.addEventListener('change', motion);
+    choose(0);
+    controls.hidden = false;
+    motion();
 })();

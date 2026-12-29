@@ -1,0 +1,35 @@
+name: Hero preview
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'css/style.css'
+      - 'js/script.js'
+      - 'media/hero/**'
+      - '.github/workflows/hero-preview.yml'
+      - '.github/checks/hero.cjs'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test Chromium at desktop and mobile sizes
+        run: |
+          npm install --prefix "$RUNNER_TEMP/preview" --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          python3 -m http.server 8056 --bind 127.0.0.1 > "$RUNNER_TEMP/hero.log" 2>&1 &
+          NODE_PATH="$RUNNER_TEMP/preview/node_modules" node .github/checks/hero.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hero-previews
+          path: hero-previews/*.png
+          if-no-files-found: warn
+          retention-days: 14
