@@ -26,7 +26,7 @@ const translations = {
 
         // Meta
         'meta.title': 'ytDownloader - Descarregue Vídeos do YouTube com Facilidade',
-        'meta.description': 'ytDownloader é uma aplicação Windows poderosa para descarregar vídeos do YouTube. Rápido, elegante e com funcionalidades avançadas.',
+        'meta.description': 'ytDownloader é uma aplicação Windows poderosa para descarregar vídeos do YouTube. 100% Open Source (Licença MIT). Rápido, elegante e com funcionalidades avançadas.',
         
         // Navigation
         'nav.features': 'Funcionalidades',
@@ -44,7 +44,12 @@ const translations = {
         'hero.description': 'ytDownloader é a aplicação Windows definitiva para descarregar os seus vídeos favoritos. Rápido, elegante e com funcionalidades poderosas que tornam tudo mais simples.',
         'hero.cta.primary': 'Descarregar para Windows',
         'hero.cta.secondary': 'Ver Funcionalidades',
-        'hero.info': "Gratuito · Windows 10/11",
+        'hero.info': "Gratuito · Windows 10/11 · Open Source",
+        'hero.oss': "100% Open Source · Licença MIT",
+        'oss.kicker': "Licença MIT",
+        'oss.title': "O ytDownloader é 100% Open Source",
+        'oss.text': "O código-fonte deste projecto está publicado no GitHub sob a Licença MIT. Pode consultá-lo, estudá-lo e contribuir.",
+        'oss.cta': "Ver o código-fonte",
         
         // Features Section
         'features.title': 'Funcionalidades poderosas',
@@ -123,6 +128,7 @@ const translations = {
         'footer.legal.responsible': 'Uso Responsável',
         'footer.developer': 'Desenvolvedor',
         'footer.developer.portfolio': 'Portfólio',
+        'footer.developer.source': 'Código-fonte',
         'footer.developer.github': 'GitHub',
         'footer.notice': '<strong>Aviso Legal:</strong> Descarregue apenas conteúdo que está autorizado a guardar e utilizar. Respeite os direitos de autor e os termos de serviço aplicáveis ao conteúdo e plataforma.',
         'footer.notice.link': 'Saiba mais',
@@ -278,7 +284,7 @@ const translations = {
 
         // Meta
         'meta.title': 'ytDownloader - Download YouTube Videos with Ease',
-        'meta.description': 'ytDownloader is a powerful Windows application for downloading YouTube videos. Fast, elegant, and packed with advanced features.',
+        'meta.description': 'ytDownloader is a powerful Windows application for downloading YouTube videos. 100% Open Source (MIT License). Fast, elegant, and packed with advanced features.',
         
         // Navigation
         'nav.features': 'Features',
@@ -296,7 +302,12 @@ const translations = {
         'hero.description': 'ytDownloader is the definitive Windows application for downloading your favorite videos. Fast, elegant, and packed with powerful features that make everything simpler.',
         'hero.cta.primary': 'Download for Windows',
         'hero.cta.secondary': 'View Features',
-        'hero.info': "Free · Windows 10/11",
+        'hero.info': "Free · Windows 10/11 · Open Source",
+        'hero.oss': "100% Open Source · MIT License",
+        'oss.kicker': "MIT License",
+        'oss.title': "ytDownloader is 100% Open Source",
+        'oss.text': "The source code for this project is published on GitHub under the MIT License. You can inspect it, study it, and contribute.",
+        'oss.cta': "View the source code",
         
         // Features Section
         'features.title': 'Powerful features',
@@ -375,6 +386,7 @@ const translations = {
         'footer.legal.responsible': 'Responsible Use',
         'footer.developer': 'Developer',
         'footer.developer.portfolio': 'Portfolio',
+        'footer.developer.source': 'Source code',
         'footer.developer.github': 'GitHub',
         'footer.notice': '<strong>Legal Notice:</strong> Only download content you are authorized to save and use. Respect copyright and applicable terms of service for content and platforms.',
         'footer.notice.link': 'Learn more',
