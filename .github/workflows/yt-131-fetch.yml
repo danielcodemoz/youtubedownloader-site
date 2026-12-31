@@ -1,0 +1,27 @@
+name: Verificar pacote Windows ytDownloader
+on:
+  push:
+    branches: [codex/yt-131-fetch]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'danielcodemoz/youtubedownloader-site' && github.actor == 'danielcodemoz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 4f2f9b11a3c8180529a76a0a649a926587d0f92d
+      - name: Verify the tested packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p packages
+          curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 'https://github.com/danielcodemoz/ytdownloader/releases/download/web-v1.3.1/ytDownloader_1.3.1_x64-setup.exe' -o packages/ytDownloader_1.3.1_x64-setup.exe
+          echo '8f7bc5c8a737e44924452ff681da53cfdc1746616561aa5d395ddf8498048415  packages/ytDownloader_1.3.1_x64-setup.exe' | sha256sum -c -
+          git add -f packages/ytDownloader_1.3.1_x64-setup.exe
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Adicionar instalador Windows 1.3.1 validado"
+          git push origin HEAD:refs/heads/codex/yt-131-setup
