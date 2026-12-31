@@ -1,0 +1,27 @@
+name: Publicar ytDownloader 1.3.2
+on:
+  push:
+    branches: [codex/distribute-yt-132]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'danielcodemoz/youtubedownloader-site' && github.actor == 'danielcodemoz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 2153ecc8f2c4f10389f72098c9e0615e50d398d7
+      - name: Verify the tested packages
+        run: |
+          set -euo pipefail
+          mkdir -p packages
+          test ! -e packages/ytDownloader_1.3.2_x64-setup.exe
+          curl --proto '=https' --proto-redir '=https' -fLsS --retry 3 'https://github.com/danielcodemoz/ytdownloader/releases/download/v1.3.2/ytDownloader_1.3.2_x64-setup.exe' -o packages/ytDownloader_1.3.2_x64-setup.exe
+          echo 'accd95a9f59da0c99884d22888db4dfe90fad65cdc3f05ae1376ebf091cad818  packages/ytDownloader_1.3.2_x64-setup.exe' | sha256sum -c -
+          test "$(wc -c < packages/ytDownloader_1.3.2_x64-setup.exe)" = 87853879
+          git add -f packages/ytDownloader_1.3.2_x64-setup.exe
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Instalador Windows testado do ytDownloader 1.3.2"
+          git push origin HEAD:refs/heads/codex/yt-132-setup
