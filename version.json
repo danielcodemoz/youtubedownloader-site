@@ -1,6 +1,15 @@
 {
-  "_comment": "Releases, newest first. Primary CTAs use the newest available release. Keep older installers listed and downloadable. updates/latest.json is the live updater manifest.",
+  "_comment": "Newest available release first. Signed updates use updates/latest-v2.json. Keep updates/latest.json compatible with the original identity.",
   "releases": [
+    {
+      "version": "1.3.2",
+      "date": "2026-12-31",
+      "file": "/packages/ytDownloader_1.3.2_x64-setup.exe",
+      "size": "84MB",
+      "available": true,
+      "sha256": "accd95a9f59da0c99884d22888db4dfe90fad65cdc3f05ae1376ebf091cad818",
+      "bytes": 87853879
+    },
     {
       "version": "1.3.1",
       "date": "2026-12-31",
